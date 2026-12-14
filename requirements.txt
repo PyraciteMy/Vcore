@@ -1,0 +1,9 @@
+customtkinter>=5.2.0
+asyncvnc>=1.2.1
+Pillow>=10.0.0
+pymodbus>=3.6.0
+colorama>=0.4.6
+networkx>=3.2.1
+matplotlib>=3.8.2
+PySocks>=1.7.1
+opencv-python>=4.8.0
