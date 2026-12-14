@@ -39,8 +39,14 @@ DEFAULT_CONFIG = {
     "modbus_unit_id": "1"
 }
 
+# Load custom wordlist if exists
+if os.path.exists("vnc_wordlist.txt"):
+    with open("vnc_wordlist.txt", "r") as f:
+        VNC_WORDLIST = [line.strip() for line in f if line.strip()]
+else:
+    VNC_WORDLIST = ["", "admin", "password", "1234", "12345", "123456", "vnc", "root", "administrator"]
+
 def print_banner():
-    # Linux support for clear screen
     os.system('clear')
     print(f"""{Fore.RED}{Style.BRIGHT}
  ██▒   █▓ ▄▄▄       ▄████▄   ▒█████   ██▀███  ▓█████ 
@@ -200,7 +206,7 @@ class VCoreHub(ctk.CTk):
         self.left_container = ctk.CTkFrame(self.main_paned, width=420, fg_color="transparent")
         self.main_paned.add(self.left_container)
         
-        # LOGO V-CORE & THEO (Tukar ke monospace untuk Linux)
+        # LOGO V-CORE & THEO
         self.logo_label = ctk.CTkLabel(
             self.left_container, 
             text="V-CORE", 
